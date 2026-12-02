@@ -29,5 +29,5 @@ Below is a collection of various projects and interactive tools published across
 | **[histogram-maker](https://nsanders.me/histogram-maker/)** | A tool for students to make histograms. |
 | **[nba-gameday](https://nsanders.me/nba-gameday/)** | NBA gameday box score and play-by-play data views. |
 | **[2026-ai-policy-platform](https://nsanders.me/2026-ai-policy-platform/)** | An AI policy platform for the Democratic party following the 2026 elections (encrypted; password required). |
-| **[marknote](https://nsanders.me/marknote/)** | My personal fork of KDE's Marknote note-taking app, with a Dolphin-style interface, Google Drive sync, and an installable web app for reading and editing notebooks on phones. |
-| **[tokyoskyriot](https://nsanders.me/tokyoskyriot/)** | Tokyo Sky Riot: a cel-shaded 3v3 skate-basketball arcade game across six courts in Japan, playable in the browser. |
+| **[marknote](https://nsanders.me/marknote/)** | My personal fork of KDE's Marknote note-taking app, with new features, Google Drive sync, and an installable web app for mobile use. |
+| **[tokyoskyriot](https://nsanders.me/tokyoskyriot/)** | Tokyo Sky Riot: a cel-shaded 3v3 skate-basketball arcade game set in Japan, playable in the browser. |
