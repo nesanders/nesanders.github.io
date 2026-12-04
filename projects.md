@@ -31,3 +31,4 @@ Below is a collection of various projects and interactive tools published across
 | **[2026-ai-policy-platform](https://nsanders.me/2026-ai-policy-platform/)** | An AI policy platform for the Democratic party following the 2026 elections (encrypted; password required). |
 | **[marknote](https://nsanders.me/marknote/)** | My personal fork of KDE's Marknote note-taking app, with new features, Google Drive sync, and an installable web app for mobile use. |
 | **[tokyoskyriot](https://nsanders.me/tokyoskyriot/)** | Tokyo Sky Riot: a cel-shaded 3v3 skate-basketball arcade game set in Japan, playable in the browser. |
+| **[celplanet](https://nsanders.me/celplanet/)** | Cel Planet: skate any square mile on Earth, with real OpenStreetMap streets, buildings and hills turned into a cel-shaded skate city, playable in the browser. |
