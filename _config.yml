@@ -139,9 +139,12 @@ assets:
     env: # [development | production]
 
 pwa:
-  enabled: true # The option for PWA feature (installable)
+  # Disabled: the theme's service worker is scoped to the whole domain, so it also
+  # cache-served the project apps hosted under nsanders.me/<repo>/ and kept them stale.
+  # assets/js/dist/sw.min.js replaces it with a worker that removes itself.
+  enabled: false # The option for PWA feature (installable)
   cache:
-    enabled: true # The option for PWA offline cache
+    enabled: false # The option for PWA offline cache
     # Paths defined here will be excluded from the PWA cache.
     # Usually its value is the `baseurl` of another website that
     # shares the same domain name as the current website.

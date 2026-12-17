@@ -24,7 +24,9 @@ package-lock.json
 
 # Misc
 _sass/vendors
-assets/js/dist
+assets/js/dist/*
+# Site override of the theme's service worker (see _config.yml, pwa)
+!assets/js/dist/sw.min.js
 *WordPress.2026-03*.xml
 
 # Claude working files
