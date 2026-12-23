@@ -9,6 +9,7 @@ description: Announcing the book Rewiring Democracy written with Bruce Schneier
 image:
   path: "/assets/rewiring_democracy_cover_preview.jpg"
   alt: "Book cover for Rewiring Democracy"
+pin_image: "/assets/rewiring_democracy_cover.jpg"
 ---
 
 Bruce Schneier and I have written a new book, ***Rewiring Democracy: How AI Will Transform Our Politics, Government, and Citizenship***, published by MIT Press in October, 2025 (ISBN: 9780262049948).

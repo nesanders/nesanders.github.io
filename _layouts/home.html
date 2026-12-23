@@ -85,8 +85,21 @@ refactor: true
   {% endfor %}
 {% endif %}
 
+{% if site.pinned_summary and paginator.page == 1 and all_pinned.size > 0 %}
+  <div class="px-xl-1">
+    {% include pinned-summary.html posts=all_pinned %}
+    <h2 class="stream-heading">Latest updates</h2>
+  </div>
+{% endif %}
+
 <div id="post-list" class="flex-grow-1 px-xl-1">
   {% for post in posts %}
+    {% comment %}
+      With pinned_summary, pinned posts appear in the Featured block instead.
+      They still fill their usual slots in the page count, so page 1 shows
+      fewer feed cards and no later page can end up empty.
+    {% endcomment %}
+    {% if site.pinned_summary and post.pin %}{% continue %}{% endif %}
     <article class="card-wrapper card position-relative">
       <div class="post-preview row g-0 flex-md-row-reverse">
         {% assign card_body_col = '12' %}

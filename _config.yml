@@ -153,6 +153,9 @@ pwa:
 
 paginate: 20
 
+# Show pinned posts as a "Featured" block on the first home page instead of in the feed
+pinned_summary: true
+
 # The base URL of your site
 baseurl: ""
 

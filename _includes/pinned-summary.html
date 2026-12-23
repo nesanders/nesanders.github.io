@@ -1,0 +1,155 @@
+{%- comment -%}
+  Featured block for pinned posts at the top of the home page (first page only).
+  include.posts: the pinned posts, newest first.
+  One pinned post is shown large (the hero) and the rest sit in cards below.
+  Hero choice, newest first: a post with `pin_image` (a portrait image such as a
+  book cover, shown tall), else one with an `image` (shown wide), else the newest.
+  Works for any number of pinned posts; with one, only the hero is shown.
+{%- endcomment -%}
+{% assign pins = include.posts %}
+{% assign hero = pins | where_exp: 'p', 'p.pin_image' | first %}
+{% unless hero %}{% assign hero = pins | where_exp: 'p', 'p.image' | first %}{% endunless %}
+{% unless hero %}{% assign hero = pins | first %}{% endunless %}
+{% assign src = hero.pin_image | default: hero.image.path | default: hero.image %}
+{% if hero.pin_image %}{% assign cover_shape = 'tall' %}{% else %}{% assign cover_shape = 'wide' %}{% endif %}
+{% assign others = pins | where_exp: 'p', 'p.url != hero.url' %}
+
+<style>
+  /* The feed below carries the "Latest updates" heading instead. */
+  #breadcrumb { visibility: hidden; }
+
+  .pinned-summary {
+    --pin-accent: #d2603a;
+    --pin-tint: color-mix(in srgb, var(--pin-accent) 8%, var(--card-bg, #fff));
+    margin: 1.5rem 0 2.25rem;
+    padding: 1.4rem;
+    border-radius: 0.9rem;
+    background: var(--pin-tint);
+    border: 1px solid color-mix(in srgb, var(--pin-accent) 28%, var(--main-border-color));
+  }
+  .pinned-summary a { text-decoration: none; }
+  .pinned-summary .pin-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 1.1rem;
+    color: var(--pin-accent);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .pinned-summary .pin-venue {
+    color: var(--pin-accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .pinned-summary .pin-date {
+    margin-top: auto;
+    color: var(--text-muted-color);
+    font-size: 0.8rem;
+  }
+  .pinned-summary .pin-title {
+    color: var(--heading-color);
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .pinned-summary a:hover .pin-title { color: var(--link-color); text-decoration: underline; }
+
+  .pinned-summary .hero {
+    display: flex;
+    gap: 1.6rem;
+    align-items: center;
+    padding: 0 0.25rem;
+  }
+  .pinned-summary .hero:has(+ .also) {
+    padding-bottom: 1.4rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--pin-accent) 25%, transparent);
+  }
+  .pinned-summary .pin-cover {
+    display: block;
+    flex: none;
+    width: 120px;
+    aspect-ratio: 2 / 3;
+    background: center / cover no-repeat;
+    border-radius: 0.35rem;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 25%);
+  }
+  .pinned-summary .pin-cover.wide { width: 220px; aspect-ratio: 16 / 10; }
+  .pinned-summary .hero .pin-title { font-size: 1.5rem; font-weight: 600; }
+  .pinned-summary .hero p { margin: 0.5rem 0 0.75rem; color: var(--text-muted-color); }
+  .pinned-summary .hero .more { color: var(--pin-accent); font-weight: 600; font-size: 0.9rem; }
+
+  .pinned-summary .also {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin: 1.4rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pinned-summary .also li { flex: 1 1 170px; min-width: 0; }
+  .pinned-summary .also a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    height: 100%;
+    padding: 0.85rem 0.95rem;
+    border: 1px solid var(--main-border-color);
+    border-radius: 0.6rem;
+    background: var(--card-bg);
+    box-shadow: var(--card-shadow);
+    transition: transform 0.15s ease;
+  }
+  .pinned-summary .also a:hover { transform: translateY(-2px); }
+  .pinned-summary .also .pin-title { font-size: 0.95rem; }
+
+  .stream-heading {
+    margin: 0 0 1rem;
+    color: var(--text-muted-color);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 575px) {
+    .pinned-summary { padding: 1.1rem; }
+    .pinned-summary .hero { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .pinned-summary .pin-cover { width: 96px; }
+    .pinned-summary .pin-cover.wide { width: 100%; max-width: 320px; }
+    .pinned-summary .hero .pin-title { font-size: 1.3rem; }
+    .pinned-summary .also li { flex-basis: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pinned-summary .also a { transition: none; }
+  }
+</style>
+
+<section class="pinned-summary" aria-labelledby="pinned-heading">
+  <h2 class="pin-heading" id="pinned-heading"><i class="fas fa-thumbtack"></i>Featured</h2>
+  <a class="hero" href="{{ hero.url | relative_url }}">
+    {% if src %}<span class="pin-cover {{ cover_shape }}" role="img" aria-label="{{ hero.image.alt | default: hero.title | escape }}" style="background-image: url('{{ src | relative_url }}')"></span>{% endif %}
+    <span>
+      <span class="pin-venue">{% if hero.venue %}{{ hero.venue }} · {% endif %}{{ hero.date | date: '%Y' }}</span><br>
+      <span class="pin-title">{{ hero.title }}</span>
+      {% if hero.description %}<p>{{ hero.description | strip | escape }}</p>{% endif %}
+      <span class="more">Learn more →</span>
+    </span>
+  </a>
+  {% if others.size > 0 %}
+  <ul class="also">
+    {% for post in others %}
+      <li>
+        <a href="{{ post.url | relative_url }}">
+          <span class="pin-venue">{{ post.venue | default: post.categories.last }}</span>
+          <span class="pin-title">{{ post.title }}</span>
+          <span class="pin-date">{{ post.date | date: '%b %Y' }}</span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</section>
