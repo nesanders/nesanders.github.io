@@ -7,6 +7,9 @@ layout:
   category: Category
   tag: Tag
 
+# First link of the breadcrumb trail (the sidebar keeps tabs.home)
+breadcrumb_home: Home
+
 # The tabs of sidebar
 tabs:
   # format: <filename_without_extension>: <value>

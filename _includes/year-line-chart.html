@@ -1,6 +1,7 @@
 <!--
   Small multi-line chart of post counts by year.
-  Params: series (array of {name, counts}), min_year, max_year, title (optional).
+  Params: series (array of {name, counts}), min_year, max_year, title (optional),
+  y_label (optional, default "Publications").
 -->
 {% assign years_count = include.max_year | minus: include.min_year | plus: 1 %}
 {% assign years_count_minus1 = years_count | minus: 1 %}
@@ -15,7 +16,7 @@
 
 {% assign chart_w = 480 %}
 {% assign chart_h = 130 %}
-{% assign margin_left = 28 %}
+{% assign margin_left = 38 %}
 {% assign margin_right = 14 %}
 {% assign margin_top = 10 %}
 {% assign margin_bottom = 18 %}
@@ -35,6 +36,8 @@
   {% if include.title %}<div class="text-muted small mb-1">{{ include.title }}</div>{% endif %}
 
   <svg viewBox="0 0 {{ chart_w }} {{ chart_h }}" class="w-100" role="img" aria-label="{{ include.title | default: 'Post counts by year' }}">
+    {% assign y_mid = plot_h | divided_by: 2.0 | plus: margin_top | round: 1 %}
+    <text x="0" y="0" transform="translate(9 {{ y_mid }}) rotate(-90)" class="ylc-axis-label ylc-axis-title" text-anchor="middle">{{ include.y_label | default: 'Publications' }}</text>
     {% for t in y_ticks %}
       {% assign t_f = t | times: 1.0 %}
       {% assign t_frac = t_f | divided_by: max_count %}
@@ -135,6 +138,7 @@
 
   .year-line-chart .ylc-axis { stroke: var(--ylc-axis); stroke-width: 1; }
   .year-line-chart .ylc-axis-label { fill: var(--ylc-text); font-size: 8px; }
+  .year-line-chart .ylc-axis-title { font-size: 9px; }
   .year-line-chart .ylc-line-0, .year-line-chart .ylc-line-1, .year-line-chart .ylc-line-2,
   .year-line-chart .ylc-line-3, .year-line-chart .ylc-line-4 {
     stroke-width: 2; stroke-linejoin: round; stroke-linecap: round;
