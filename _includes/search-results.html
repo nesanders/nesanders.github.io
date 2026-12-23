@@ -1,6 +1,6 @@
 <!-- The Search results.
-     Overrides Chirpy 7.6.0: adds a "Search with filters" link to /search/
-     that carries over whatever is typed in the quick search. -->
+     Overrides Chirpy 7.6.0: adds a link to the Search page that carries over
+     what is typed (search-loader.html keeps its address and text current). -->
 
 <div id="search-result-wrapper" class="d-flex justify-content-center d-none">
   <div class="col-11 content">
@@ -10,21 +10,9 @@
     <div id="search-results" class="d-flex flex-wrap justify-content-center text-muted mt-3"></div>
     <p class="mt-3 mb-4 text-center small">
       <a id="search-with-filters" href="{{ '/search/' | relative_url }}">
-        <i class="fas fa-filter fa-fw"></i> Search with filters (date, venue, category, tag)
+        <i class="fas fa-filter fa-fw"></i> <span class="label">Search with filters (date, venue, category, tag)</span>
       </a>
     </p>
   </div>
 </div>
 
-<script>
-  (function () {
-    var input = document.getElementById('search-input');
-    var link = document.getElementById('search-with-filters');
-    if (!input || !link) return;
-    var base = link.getAttribute('href');
-    input.addEventListener('input', function () {
-      var q = input.value.trim();
-      link.setAttribute('href', q ? base + '?q=' + encodeURIComponent(q) : base);
-    });
-  })();
-</script>

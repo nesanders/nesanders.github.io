@@ -1,0 +1,79 @@
+<!--
+  Top-bar quick search. Overrides Chirpy 7.6.0's loader, which used the
+  Simple-Jekyll-Search library: matching now comes from assets/js/search-core.js,
+  the same engine as the Search page, so both give the same answers.
+  The theme's own script still opens and closes the results panel; this only
+  fills #search-results. Data loads on first use, not on every page view.
+-->
+<style>
+  #search-results mark { padding: 0 0.05em; border-radius: 0.15em; }
+  #search-results .qs-meta { font-size: 0.85rem; }
+  #search-results .qs-venue { font-weight: 600; }
+</style>
+<script src="{{ '/assets/js/search-core.js' | relative_url }}" defer></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var S = window.SiteSearch;
+    var input = document.getElementById('search-input');
+    var results = document.getElementById('search-results');
+    var allLink = document.getElementById('search-with-filters');
+    if (!S || !input || !results) return;
+
+    var LIMIT = 8;
+    var SEARCH_PAGE = '{{ "/search/" | relative_url }}';
+    var NO_RESULTS = {{ site.data.locales[include.lang].search.no_results | jsonify }};
+    var posts = null;
+    var loading = null;
+
+    function ensureLoaded() {
+      if (!loading) {
+        loading = S.load(
+          '{{ "/assets/data/search-index.json" | relative_url }}',
+          '{{ "/assets/js/data/search.json" | relative_url }}',
+          function () { render(); }
+        ).then(function (p) { posts = p; render(); });
+      }
+      return loading;
+    }
+
+    function render() {
+      var q = input.value.trim();
+      var ws = S.words(q);
+      if (allLink) {
+        allLink.setAttribute('href', q ? SEARCH_PAGE + '?q=' + encodeURIComponent(q) : SEARCH_PAGE);
+      }
+      if (!ws.length) { results.innerHTML = ''; setLinkText(null); return; }
+      if (!posts) { results.innerHTML = ''; return; }
+
+      var hits = posts.filter(function (p) { return S.matches(p, ws); });
+      setLinkText(hits.length);
+      if (!hits.length) { results.innerHTML = '<p class="mt-5">' + S.escapeHtml(NO_RESULTS) + '</p>'; return; }
+
+      var esc = S.escapeHtml;
+      results.innerHTML = hits.slice(0, LIMIT).map(function (p) {
+        /* The theme's .post-meta CSS puts a separator between these spans. */
+        var meta = '<span class="qs-date">' + esc(p.date) + '</span>' +
+          (p.venue ? '<span class="qs-venue">' + esc(p.venue) + '</span>' : '') +
+          (p.tags.length ? '<span><i class="fa fa-tag fa-fw"></i>' + esc(p.tags.join(', ')) + '</span>' : '');
+        var body = S.snippet(p, ws, 'mb-0') ||
+          (p.description ? '<p>' + S.highlight(p.description, ws) + '</p>' : '');
+        return '<article class="px-1 px-sm-2 px-lg-4 px-xl-0"><header>' +
+          '<h2><a href="' + esc(p.url) + '">' + S.highlight(p.title, ws) + '</a></h2>' +
+          '<div class="post-meta qs-meta text-muted mt-1 mb-1">' + meta + '</div>' +
+          '</header>' + body + '</article>';
+      }).join('');
+    }
+
+    function setLinkText(n) {
+      if (!allLink) return;
+      var text = allLink.querySelector('.label');
+      if (!text) return;
+      text.textContent = n > LIMIT
+        ? 'See all ' + n + ' results, with filters'
+        : 'Search with filters (date, venue, category, tag)';
+    }
+
+    input.addEventListener('focus', ensureLoaded);
+    input.addEventListener('input', function () { ensureLoaded(); render(); });
+  });
+</script>
