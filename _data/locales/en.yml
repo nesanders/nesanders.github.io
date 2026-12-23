@@ -20,6 +20,7 @@ tabs:
   archives: Writing | by Date
   organizations: Organizations
   bio: Bio
+  search: Search
 
 # the text displayed in the search bar & search results
 search:

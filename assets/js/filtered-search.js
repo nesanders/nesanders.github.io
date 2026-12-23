@@ -2,6 +2,9 @@
  * Filtered search for /search/.
  * Filters live in the URL query (?q=&from=&to=&venue=&category=&tag=), so any
  * filtered view can be linked to, e.g. from a dot on a year chart.
+ * Filters and title/description matching work as soon as the small index loads;
+ * full-text matching switches on once the theme's quick-search file (the same
+ * one the top-bar search uses, so often already cached) has loaded.
  */
 (function () {
   'use strict';
@@ -16,6 +19,7 @@
   var clearBtn = document.getElementById('fs-clear');
   var listEl = document.getElementById('fs-results');
   var posts = [];
+  var fullTextState = 'loading'; /* loading | ready | failed */
 
   function norm(s) { return String(s || '').toLowerCase(); }
 
@@ -113,7 +117,7 @@
       if (cat && !p.categories.some(function (c) { return norm(c) === cat; })) return false;
       if (tag && !p.tags.some(function (t) { return norm(t) === tag; })) return false;
       if (words.length) {
-        var hay = norm([p.title, p.description, p.venue, p.tags.join(' '), p.categories.join(' ')].join(' '));
+        var hay = norm([p.title, p.description, p.venue, p.tags.join(' '), p.categories.join(' '), p.content || ''].join(' '));
         if (!words.every(function (w) { return wordRe(w, 'i').test(hay); })) return false;
       }
       return true;
@@ -123,7 +127,9 @@
     ['from', 'to', 'venue', 'category', 'tag'].forEach(function (f) { el[f].classList.toggle('fs-active', !!el[f].value); });
     clearBtn.hidden = !active;
     countEl.textContent = hits.length + (hits.length === 1 ? ' publication' : ' publications') +
-      (active ? ' match' + (hits.length === 1 ? 'es' : '') : '');
+      (active ? ' match' + (hits.length === 1 ? 'es' : '') : '') +
+      (words.length && fullTextState === 'loading' ? ' (searching titles and descriptions; full text still loading…)' : '') +
+      (words.length && fullTextState === 'failed' ? ' (full text unavailable; searched titles and descriptions only)' : '');
 
     listEl.innerHTML = hits.map(function (p) {
       var meta = '<span class="fs-date">' + escapeHtml(p.date) + '</span>' +
@@ -135,8 +141,25 @@
       return '<li><div class="fs-meta">' + meta + '</div>' +
         '<a class="fs-title" href="' + escapeHtml(p.url) + '">' + highlight(p.title, words) + '</a>' +
         (p.description ? '<p>' + highlight(p.description, words) + '</p>' : '') +
+        snippet(p, words) +
         (tags ? '<div class="fs-tags">' + tags + '</div>' : '') + '</li>';
     }).join('');
+  }
+
+  /* If a search word appears only in the body, show a short excerpt around its first match. */
+  function snippet(p, words) {
+    if (!words.length || !p.content) return '';
+    var shown = norm([p.title, p.description].join(' '));
+    var missing = words.filter(function (w) { return !wordRe(w, 'i').test(shown); });
+    if (!missing.length) return '';
+    var m = wordRe(missing[0], 'i').exec(p.content);
+    if (!m) return '';
+    var at = m.index + m[1].length;
+    var start = Math.max(0, p.content.lastIndexOf(' ', Math.max(0, at - 90)));
+    var end = p.content.indexOf(' ', Math.min(p.content.length, at + 110));
+    if (end === -1) end = p.content.length;
+    var text = (start > 0 ? '…' : '') + p.content.slice(start, end).trim() + (end < p.content.length ? '…' : '');
+    return '<p class="fs-snippet">' + highlight(text, words) + '</p>';
   }
 
   function update() { writeUrl(); render(); }
@@ -159,6 +182,7 @@
 
     readUrl();
     render();
+    loadFullText();
 
     el.q.addEventListener('input', update);
     ['from', 'to', 'venue', 'category', 'tag'].forEach(function (f) { el[f].addEventListener('change', update); });
@@ -174,6 +198,19 @@
       update();
       window.scrollTo({ top: root.offsetTop - 80, behavior: 'smooth' });
     });
+  }
+
+  function loadFullText() {
+    fetch(root.getAttribute('data-fulltext'))
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (items) {
+        var byUrl = {};
+        items.forEach(function (it) { byUrl[it.url] = it.content || ''; });
+        posts.forEach(function (p) { p.content = byUrl[p.url] || ''; });
+        fullTextState = 'ready';
+        render();
+      })
+      .catch(function () { fullTextState = 'failed'; render(); });
   }
 
   fetch(root.getAttribute('data-index'))

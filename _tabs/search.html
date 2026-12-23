@@ -1,14 +1,14 @@
 ---
-layout: page
+icon: fas fa-search
+order: 7
 title: Search
-permalink: /search/
 ---
 
-<div id="fsearch" class="fsearch" data-index="{{ '/assets/data/search-index.json' | relative_url }}">
+<div id="fsearch" class="fsearch" data-index="{{ '/assets/data/search-index.json' | relative_url }}" data-fulltext="{{ '/assets/js/data/search.json' | relative_url }}">
   <form class="fs-controls" role="search" aria-label="Search publications" onsubmit="return false">
     <div class="fs-field fs-q">
       <label for="fs-q">Search</label>
-      <input id="fs-q" name="q" type="search" placeholder="Words in title, description, venue or tags" autocomplete="off">
+      <input id="fs-q" name="q" type="search" placeholder="Words anywhere in a post, or its venue or tags" autocomplete="off">
     </div>
     <div class="fs-field">
       <label for="fs-from">From year</label>
@@ -90,6 +90,7 @@ permalink: /search/
   .fs-results .fs-meta .fs-venue { color: var(--fs-accent); font-weight: 600; }
   .fs-results a.fs-title { display: inline-block; margin: 0.15rem 0; font-size: 1.08rem; font-weight: 500; }
   .fs-results p { margin: 0; font-size: 0.9rem; color: var(--text-muted-color); }
+  .fs-results p.fs-snippet { margin-top: 0.3rem; font-style: italic; }
   .fs-results .fs-tags { margin-top: 0.3rem; font-size: 0.8rem; }
   .fs-results .fs-tags button {
     border: 1px solid var(--main-border-color);
