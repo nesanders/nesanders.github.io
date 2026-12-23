@@ -91,10 +91,24 @@ refactor: true
 {% endif %}
 {% endif %}
 
+{% assign show_pins = false %}
 {% if site.pinned_style and paginator.page == 1 and all_pinned.size > 0 %}
+  {% assign show_pins = true %}
+{% endif %}
+{% assign pin_rail = false %}
+{% if show_pins and site.pinned_style == 'rail' %}{% assign pin_rail = true %}{% endif %}
+
+{% if show_pins and pin_rail == false %}
   <div class="px-xl-1">
     {% include pinned-summary.html posts=all_pinned style=site.pinned_style %}
+    <h2 class="stream-heading">Latest writing</h2>
   </div>
+{% endif %}
+
+{% if pin_rail %}
+  <div class="pin-rail-layout">
+  <div class="pin-rail-feed">
+  <h2 class="stream-heading">Latest writing</h2>
 {% endif %}
 
 <div id="post-list" class="flex-grow-1 px-xl-1">
@@ -194,6 +208,14 @@ refactor: true
   {% endfor %}
 </div>
 <!-- #post-list -->
+
+{% if pin_rail %}
+  </div>
+  <aside class="pin-rail-aside">
+    {% include pinned-summary.html posts=all_pinned style='rail' %}
+  </aside>
+  </div>
+{% endif %}
 
 {% if paginator.total_pages > 1 %}
   {% include post-paginator.html %}

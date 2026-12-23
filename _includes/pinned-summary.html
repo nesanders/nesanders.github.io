@@ -1,7 +1,7 @@
 {%- comment -%}
   Summary block for pinned posts at the top of the home page (first page only).
   include.posts: the pinned posts, newest first.
-  include.style: list | grid | hero
+  include.style: list | grid | hero | stack | rail
   A post's optional `pin_image` (a portrait image such as a book cover) is used
   instead of its `image` here.
 {%- endcomment -%}
@@ -174,6 +174,77 @@
     .pinned-hero .hero .pin-cover { width: 96px; }
     .pinned-hero .also { grid-template-columns: 1fr; }
   }
+
+  /* D: vertical stack of cards with a venue spine */
+  .pinned-stack .pin-cards { display: flex; flex-direction: column; gap: 0.9rem; }
+  .pinned-stack .pin-card {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr) auto;
+    border: 1px solid var(--main-border-color);
+    border-radius: 0.7rem;
+    overflow: hidden;
+    background: var(--card-bg);
+    box-shadow: var(--card-shadow);
+    transition: transform 0.15s ease;
+  }
+  .pinned-stack .pin-card:hover { transform: translateX(4px); }
+  .pinned-stack .spine {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.2rem;
+    padding: 1rem 1.1rem;
+    background: var(--pin-tint);
+    border-right: 1px solid color-mix(in srgb, var(--pin-accent) 25%, var(--main-border-color));
+  }
+  .pinned-stack .spine .pin-venue { font-size: 0.8rem; }
+  .pinned-stack .spine .pin-year {
+    color: var(--pin-accent);
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1;
+    opacity: 0.75;
+  }
+  .pinned-stack .body { padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.35rem; justify-content: center; }
+  .pinned-stack .body .pin-title { font-size: 1.12rem; }
+  .pinned-stack .pin-desc { margin: 0; color: var(--text-muted-color); font-size: 0.9rem; line-height: 1.45; }
+  .pinned-stack .pin-card .pin-cover { width: 76px; margin: 0.8rem 1rem 0.8rem 0; border-radius: 0.25rem; box-shadow: 0 2px 8px rgb(0 0 0 / 25%); align-self: center; }
+  @media (max-width: 767px) {
+    .pinned-stack .pin-card { grid-template-columns: minmax(0, 1fr) auto; }
+    .pinned-stack .spine { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: baseline; padding: 0.6rem 1rem; border-right: 0; border-bottom: 1px solid var(--main-border-color); }
+    .pinned-stack .spine .pin-year { font-size: 1rem; }
+    .pinned-stack .pin-card .pin-cover { width: 60px; }
+  }
+
+  /* E: featured rail beside the feed */
+  .pin-rail-layout { display: flex; gap: 1.75rem; align-items: flex-start; }
+  .pin-rail-feed { flex: 1; min-width: 0; }
+  .pin-rail-aside { flex: 0 0 290px; position: sticky; top: 1rem; }
+  .pin-rail-layout .stream-heading, .pin-rail-aside .pinned-summary { margin-top: 1.5rem; }
+  .pinned-rail .rail-cards { display: flex; flex-direction: column; gap: 0.75rem; }
+  .pinned-rail .rail-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--main-border-color);
+    border-left: 3px solid var(--pin-accent);
+    border-radius: 0.55rem;
+    background: var(--pin-tint);
+  }
+  .pinned-rail .rail-card .pin-title { font-size: 0.98rem; }
+  .pinned-rail .rail-card.book { align-items: center; text-align: center; padding-top: 1.1rem; }
+  .pinned-rail .rail-card.book .pin-cover { width: 110px; border-radius: 0.3rem; box-shadow: 0 4px 12px rgb(0 0 0 / 25%); margin-bottom: 0.5rem; }
+  .pinned-rail .rail-card.book .pin-title { font-size: 1.1rem; font-weight: 600; }
+  @media (max-width: 991px) {
+    .pin-rail-layout { flex-direction: column-reverse; gap: 0; }
+    .pin-rail-layout, .pin-rail-aside, .pin-rail-feed { width: 100%; max-width: 100%; min-width: 0; }
+    .pin-rail-aside { position: static; flex: none; }
+    .pinned-rail { min-width: 0; overflow: hidden; }
+    .pinned-rail .rail-cards { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.5rem; }
+    .pinned-rail .rail-card { flex: 0 0 72%; max-width: 260px; scroll-snap-align: start; }
+    .pinned-rail .rail-card.book .pin-cover { width: 80px; }
+  }
 </style>
 
 {% if style == 'list' %}
@@ -244,6 +315,44 @@
       {% endfor %}
     </ul>
   </section>
+{% elsif style == 'stack' %}
+  <section class="pinned-summary pinned-stack" aria-labelledby="pinned-heading">
+    <h2 class="pin-heading" id="pinned-heading"><i class="fas fa-thumbtack"></i>Featured</h2>
+    <div class="pin-cards">
+      {% for post in pins %}
+        {% assign src = post.pin_image | default: post.image.path | default: post.image %}
+        <a class="pin-card" href="{{ post.url | relative_url }}">
+          <span class="spine">
+            <span class="pin-venue">{{ post.venue | default: post.categories.last }}</span>
+            <span class="pin-year">{{ post.date | date: '%Y' }}</span>
+          </span>
+          <span class="body">
+            <span class="pin-title">{{ post.title }}</span>
+            <span class="pin-desc">{{ post.description | strip | truncate: 160 | escape }}</span>
+          </span>
+          {% if src %}<span class="pin-cover" role="img" aria-label="{{ post.image.alt | default: post.title | escape }}" style="background-image: url('{{ src | relative_url }}')"></span>{% endif %}
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+
+{% elsif style == 'rail' %}
+  {% assign with_image = pins | where_exp: 'p', 'p.image' %}
+  {% assign without_image = pins | where_exp: 'p', 'p.image == nil' %}
+  {% assign ordered = with_image | concat: without_image %}
+  <section class="pinned-summary pinned-rail" aria-labelledby="pinned-heading">
+    <h2 class="pin-heading" id="pinned-heading"><i class="fas fa-thumbtack"></i>Featured</h2>
+    <div class="rail-cards">
+      {% for post in ordered %}
+        {% assign src = post.pin_image | default: post.image.path | default: post.image %}
+        <a class="rail-card{% if src %} book{% endif %}" href="{{ post.url | relative_url }}">
+          {% if src %}<span class="pin-cover" role="img" aria-label="{{ post.image.alt | default: post.title | escape }}" style="background-image: url('{{ src | relative_url }}')"></span>{% endif %}
+          <span class="pin-venue">{{ post.venue | default: post.categories.last }}</span>
+          <span class="pin-title">{{ post.title }}</span>
+          <span class="pin-date">{{ post.date | date: '%b %Y' }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
 {% endif %}
 
-<h2 class="stream-heading">Latest writing</h2>
