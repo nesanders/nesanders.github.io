@@ -12,7 +12,7 @@ layout: page
   {% assign chart_min_year = chart_span[0] %}
   {% assign chart_max_year = chart_span[1] %}
   {% assign chart_series = site.tags | year_chart_series: chart_names, chart_min_year, chart_max_year %}
-  {% include year-line-chart.html series=chart_series min_year=chart_min_year max_year=chart_max_year title="Top 5 tags by year" %}
+  {% include year-line-chart.html series=chart_series min_year=chart_min_year max_year=chart_max_year filter='tag' title="Top 5 tags by year" %}
 {% endif %}
 
 <div id="tags" class="d-flex flex-wrap mx-xl-2">

@@ -1,0 +1,111 @@
+---
+icon: fas fa-search
+order: 7
+title: Search
+---
+
+<div id="fsearch" class="fsearch" data-index="{{ '/assets/data/search-index.json' | relative_url }}" data-fulltext="{{ '/assets/js/data/search.json' | relative_url }}">
+  <form class="fs-controls" role="search" aria-label="Search publications" onsubmit="return false">
+    <div class="fs-field fs-q">
+      <label for="fs-q">Search</label>
+      <input id="fs-q" name="q" type="search" placeholder="Words anywhere in a post, or its venue or tags" autocomplete="off">
+    </div>
+    <div class="fs-field">
+      <label for="fs-from">From year</label>
+      <select id="fs-from" name="from"><option value="">Any</option></select>
+    </div>
+    <div class="fs-field">
+      <label for="fs-to">To year</label>
+      <select id="fs-to" name="to"><option value="">Any</option></select>
+    </div>
+    <div class="fs-field">
+      <label for="fs-venue">Venue</label>
+      <select id="fs-venue" name="venue"><option value="">Any venue</option></select>
+    </div>
+    <div class="fs-field">
+      <label for="fs-category">Category</label>
+      <select id="fs-category" name="category"><option value="">Any category</option></select>
+    </div>
+    <div class="fs-field">
+      <label for="fs-tag">Tag</label>
+      <select id="fs-tag" name="tag"><option value="">Any tag</option></select>
+    </div>
+  </form>
+
+  <div class="fs-status">
+    <span id="fs-count" aria-live="polite">Loading…</span>
+    <button type="button" id="fs-clear" class="fs-clear" hidden>Clear filters</button>
+  </div>
+
+  <ol id="fs-results" class="fs-results"></ol>
+  <noscript><p>The filtered search needs JavaScript. You can still browse by <a href="{{ '/archives/' | relative_url }}">date</a>, <a href="{{ '/categories/' | relative_url }}">category</a>, <a href="{{ '/tags/' | relative_url }}">tag</a> or <a href="{{ '/venues/' | relative_url }}">venue</a>.</p></noscript>
+</div>
+
+<style>
+  .fsearch { --fs-accent: #d2603a; }
+  .fs-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 0.75fr) minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 0.75rem 0.9rem;
+    margin: 0.5rem 0 1rem;
+  }
+  .fs-field { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+  .fs-field.fs-q { grid-column: 1 / -1; }
+  .fs-field label { font-size: 0.8rem; font-weight: 600; color: var(--text-muted-color); }
+  .fs-field input, .fs-field select {
+    width: 100%;
+    min-height: 2.5rem;
+    padding: 0.4rem 0.6rem;
+    font-size: 1rem;
+    color: var(--text-color);
+    background: var(--card-bg, transparent);
+    border: 1px solid var(--main-border-color);
+    border-radius: 0.5rem;
+  }
+  .fs-field input:focus, .fs-field select:focus {
+    outline: 2px solid color-mix(in srgb, var(--fs-accent) 60%, transparent);
+    outline-offset: 1px;
+  }
+  .fs-field select.fs-active { border-color: var(--fs-accent); }
+  .fs-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--main-border-color);
+    color: var(--text-muted-color);
+  }
+  .fs-clear {
+    border: 1px solid var(--main-border-color);
+    background: none;
+    color: var(--fs-accent);
+    border-radius: 999px;
+    padding: 0.2rem 0.8rem;
+    font-size: 0.85rem;
+  }
+  .fs-results { list-style: none; padding: 0; margin: 0; }
+  .fs-results li { padding: 0.9rem 0; border-bottom: 1px solid var(--main-border-color); }
+  .fs-results .fs-meta { font-size: 0.8rem; color: var(--text-muted-color); }
+  .fs-results .fs-meta .fs-venue { color: var(--fs-accent); font-weight: 600; }
+  .fs-results a.fs-title { display: inline-block; margin: 0.15rem 0; font-size: 1.08rem; font-weight: 500; }
+  .fs-results p { margin: 0; font-size: 0.9rem; color: var(--text-muted-color); }
+  .fs-results p.fs-snippet { margin-top: 0.3rem; font-style: italic; }
+  .fs-results .fs-tags { margin-top: 0.3rem; font-size: 0.8rem; }
+  .fs-results .fs-tags button {
+    border: 1px solid var(--main-border-color);
+    background: none;
+    color: var(--text-muted-color);
+    border-radius: 999px;
+    padding: 0 0.55rem;
+    margin: 0 0.25rem 0.25rem 0;
+  }
+  .fs-results .fs-tags button:hover { color: var(--fs-accent); border-color: var(--fs-accent); }
+  .fs-results mark { background: color-mix(in srgb, var(--fs-accent) 22%, transparent); color: inherit; padding: 0; }
+  @media (max-width: 991px) {
+    .fs-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fs-controls .fs-field:nth-child(n+4) { grid-column: 1 / -1; }
+  }
+</style>
+
+<script src="{{ '/assets/js/filtered-search.js' | relative_url }}" defer></script>

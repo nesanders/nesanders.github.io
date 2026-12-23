@@ -1,0 +1,19 @@
+---
+layout: null
+---
+{%- assign listed = site.posts | where_exp: 'p', 'p.hidden != true' -%}
+[
+{%- for post in listed -%}
+  {%- assign desc = post.description | default: post.excerpt | strip_html | strip_newlines | strip | truncate: 220 -%}
+  {
+    "title": {{ post.title | jsonify }},
+    "url": {{ post.url | relative_url | jsonify }},
+    "date": {{ post.date | date: '%Y-%m-%d' | jsonify }},
+    "year": {{ post.date | date: '%Y' | plus: 0 }},
+    "venue": {{ post.venue | default: '' | jsonify }},
+    "categories": {{ post.categories | jsonify }},
+    "tags": {{ post.tags | jsonify }},
+    "description": {{ desc | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+]

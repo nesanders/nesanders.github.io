@@ -12,7 +12,7 @@ layout: page
   {% assign chart_min_year = chart_span[0] %}
   {% assign chart_max_year = chart_span[1] %}
   {% assign chart_series = site.categories | year_chart_series: chart_names, chart_min_year, chart_max_year %}
-  {% include year-line-chart.html series=chart_series min_year=chart_min_year max_year=chart_max_year title="Posts by year" %}
+  {% include year-line-chart.html series=chart_series min_year=chart_min_year max_year=chart_max_year filter='category' title="Posts by year" %}
 {% endif %}
 
 {% assign df_strftime_m = site.data.locales[lang].df.archives.strftime | default: '/ %m' %}
