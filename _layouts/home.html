@@ -46,6 +46,11 @@ refactor: true
 {% assign all_pinned = site.posts | where: 'pin', 'true' %}
 {% assign all_normal = site.posts | where_exp: 'item', 'item.pin != true and item.hidden != true' %}
 
+{% if site.pinned_style %}
+  {% comment %} Pinned posts get a summary block on page 1; the stream shows only unpinned posts. {% endcomment %}
+  {% assign stream_start = paginator.page | minus: 1 | times: paginator.per_page %}
+  {% assign posts = all_normal | slice: stream_start, paginator.per_page %}
+{% else %}
 {% assign posts = '' | split: '' %}
 
 <!-- Get pinned posts on current page -->
@@ -83,6 +88,13 @@ refactor: true
   {% for i in (normal_start..normal_end) %}
     {% assign posts = posts | push: all_normal[i] %}
   {% endfor %}
+{% endif %}
+{% endif %}
+
+{% if site.pinned_style and paginator.page == 1 and all_pinned.size > 0 %}
+  <div class="px-xl-1">
+    {% include pinned-summary.html posts=all_pinned style=site.pinned_style %}
+  </div>
 {% endif %}
 
 <div id="post-list" class="flex-grow-1 px-xl-1">
