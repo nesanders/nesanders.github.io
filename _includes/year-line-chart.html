@@ -2,6 +2,8 @@
   Small multi-line chart of post counts by year.
   Params: series (array of {name, counts}), min_year, max_year, title (optional),
   y_label (optional, default "Publications").
+  filter (optional: category | tag): makes each dot link to /search/ filtered to
+  that year and that series' category or tag.
 -->
 {% assign years_count = include.max_year | minus: include.min_year | plus: 1 %}
 {% assign years_count_minus1 = years_count | minus: 1 %}
@@ -88,10 +90,19 @@
         {% assign y = baseline_y | minus: y_offset | round: 1 %}
         {% assign x = x | round: 1 %}
         {% assign yr = include.min_year | plus: idx %}
-        <g class="ylc-point">
-          <circle cx="{{ x }}" cy="{{ y }}" r="3" class="ylc-dot ylc-dot-{{ color_idx }}" />
-          <circle cx="{{ x }}" cy="{{ y }}" r="8" class="ylc-hit"><title>{{ s.name | replace: '-', ' ' | capitalize }} · {{ yr }}: {{ c }}</title></circle>
-        </g>
+        {% assign dot_label = s.name | replace: '-', ' ' | capitalize | append: ' · ' | append: yr | append: ': ' | append: c %}
+        {% if include.filter and c > 0 %}
+          {% capture dot_href %}{{ '/search/' | relative_url }}?from={{ yr }}&to={{ yr }}&{{ include.filter }}={{ s.name | url_encode }}{% endcapture %}
+          <a href="{{ dot_href }}" class="ylc-point ylc-link" aria-label="{{ dot_label }} — show these">
+            <circle cx="{{ x }}" cy="{{ y }}" r="3" class="ylc-dot ylc-dot-{{ color_idx }}" />
+            <circle cx="{{ x }}" cy="{{ y }}" r="8" class="ylc-hit"><title>{{ dot_label }} (click to see them)</title></circle>
+          </a>
+        {% else %}
+          <g class="ylc-point">
+            <circle cx="{{ x }}" cy="{{ y }}" r="3" class="ylc-dot ylc-dot-{{ color_idx }}" />
+            <circle cx="{{ x }}" cy="{{ y }}" r="8" class="ylc-hit"><title>{{ dot_label }}</title></circle>
+          </g>
+        {% endif %}
       {% endfor %}
     {% endfor %}
   </svg>
@@ -144,7 +155,10 @@
     stroke-width: 2; stroke-linejoin: round; stroke-linecap: round;
   }
   .year-line-chart .ylc-dot { stroke: var(--main-bg); stroke-width: 1.5; transition: r 0.1s ease-out; }
-  .year-line-chart .ylc-hit { fill: transparent; stroke: none; cursor: pointer; }
+  .year-line-chart .ylc-hit { fill: transparent; stroke: none; }
+  .year-line-chart .ylc-link .ylc-hit { cursor: pointer; }
+  .year-line-chart .ylc-link:focus-visible .ylc-dot { r: 5; stroke: var(--link-color); stroke-width: 2; }
+  .year-line-chart .ylc-link:focus { outline: none; }
   .year-line-chart .ylc-point:hover .ylc-dot { r: 5; }
   .year-line-chart .ylc-legend-item { margin-right: 12px; margin-bottom: 4px; }
   .year-line-chart .ylc-swatch { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
