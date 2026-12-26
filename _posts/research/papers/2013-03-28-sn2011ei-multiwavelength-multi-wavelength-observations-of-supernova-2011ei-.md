@@ -1,15 +1,15 @@
 ---
-title: "Multi-wavelength Observations Of Supernova 2011ei: A Radiatively Inefficient Shock Breakout In A Type IIb Supernova"
+title: "Multi-wavelength Observations of Supernova 2011ei: Time-dependent Classification of Type IIb and Ib Supernovae and Implications for Their Progenitors"
 date: 2013-03-28
 pin: false
-categories: [research, paper]
+categories: [research, co-authored article]
 tags: [astrophysics, supernovae, astronomical surveys]
 venue: "The Astrophysical Journal"
-description: "Multi-wavelength study of SN 2011ei, a Type IIb SN with inefficient shock breakout."
+description: "Multi-wavelength study of SN 2011ei, whose spectra evolved from Type IIb to Ib, and its implications for stripped-envelope supernova progenitors."
 authors: [ "dmilisav", "rmargutti", "ams", "nes", "etal" ]
 ---
 
-*This paper was originally published in in The Astrophysical Journal in 2013.*
+*This paper was originally published in The Astrophysical Journal in 2013.*
 
 A PDF of the paper is available [here]({{"/assets/papers/2013-sn2011ei_multiwavelength.pdf" | relative_url }}).
 

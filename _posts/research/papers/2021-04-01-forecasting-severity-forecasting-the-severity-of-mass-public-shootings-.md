@@ -2,14 +2,14 @@
 title: "Forecasting the Severity of Mass Public Shootings in the United States"
 date: 2021-04-01
 pin: false
-categories: [research, paper]
+categories: [research, co-authored article]
 tags: [statistics, mass public shootings, public safety]
 venue: "Journal of Quantitative Criminology"
 description: "Forecasts the future severity of mass public shootings in the U.S. using statistical modeling."
 authors: [ "gduwe", "nes", "etal" ]
 ---
 
-*This paper was originally published in in Journal of Quantitative Criminology in 2021.*
+*This paper was originally published in Journal of Quantitative Criminology in 2021.*
 
 A PDF of the paper is available [here]({{"/assets/papers/2021-forecasting_severity.pdf" | relative_url }}).
 

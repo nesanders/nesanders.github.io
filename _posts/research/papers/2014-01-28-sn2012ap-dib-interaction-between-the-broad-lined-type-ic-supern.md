@@ -2,14 +2,14 @@
 title: "Interaction Between The Broad-lined Type Ic Supernova 2012ap And Carriers Of Diffuse Interstellar Bands"
 date: 2014-01-28
 pin: false
-categories: [research, paper]
+categories: [research, co-authored article]
 tags: [astrophysics, supernovae, astronomical surveys]
 venue: "The Astrophysical Journal Letters"
 description: "Studies the interaction between SN 2012ap and DIB carriers."
 authors: [ "dmilisav", "rmargutti", "nes", "rpk", "ams", "etal" ]
 ---
 
-*This paper was originally published in in The Astrophysical Journal Letters in 2014.*
+*This paper was originally published in The Astrophysical Journal Letters in 2014.*
 
 A PDF of the paper is available [here]({{"/assets/papers/2014-sn2012ap_dib.pdf" | relative_url }}).
 

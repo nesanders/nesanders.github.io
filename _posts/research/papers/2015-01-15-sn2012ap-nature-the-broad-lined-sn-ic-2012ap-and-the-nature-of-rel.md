@@ -1,15 +1,15 @@
 ---
-title: "The Broad-lined SN Ic 2012ap and the Nature of Relativistic Supernovae Lacking a GRB Detection"
+title: "The Broad-lined Type Ic SN 2012ap and the Nature of Relativistic Supernovae Lacking a Gamma-ray Burst Detection"
 date: 2015-01-15
 pin: false
-categories: [research, paper]
+categories: [research, co-authored article]
 tags: [astrophysics, supernovae, astronomical surveys]
 venue: "The Astrophysical Journal"
 description: "Analysis of SN 2012ap and the nature of relativistic SNe without GRB detections."
 authors: [ "dmilisav", "rmargutti", "nes", "etal" ]
 ---
 
-*This paper was originally published in in The Astrophysical Journal in 2015.*
+*This paper was originally published in The Astrophysical Journal in 2015.*
 
 A PDF of the paper is available [here]({{"/assets/papers/2015-sn2012ap_nature.pdf" | relative_url }}).
 

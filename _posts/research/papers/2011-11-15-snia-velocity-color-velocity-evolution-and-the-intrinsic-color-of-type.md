@@ -2,14 +2,14 @@
 title: "Velocity Evolution And The Intrinsic Color Of Type Ia Supernovae"
 date: 2011-11-15
 pin: false
-categories: [research, paper]
+categories: [research, co-authored article]
 tags: [astrophysics, supernovae, astronomical surveys]
 venue: "The Astrophysical Journal"
 description: "Examines velocity evolution and intrinsic colors of Type Ia supernovae."
 authors: [ "rjfoley", "nes", "rpk" ]
 ---
 
-*This paper was originally published in in The Astrophysical Journal in 2011.*
+*This paper was originally published in The Astrophysical Journal in 2011.*
 
 A PDF of the paper is available [here]({{"/assets/papers/2011-snia_velocity_color.pdf" | relative_url }}).
 

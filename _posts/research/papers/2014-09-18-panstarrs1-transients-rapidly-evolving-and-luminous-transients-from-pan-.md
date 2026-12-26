@@ -2,14 +2,14 @@
 title: "Rapidly Evolving And Luminous Transients From PAN-STARRS1"
 date: 2014-09-18
 pin: false
-categories: [research, paper]
+categories: [research, co-authored article]
 tags: [astrophysics, supernovae, astronomical surveys]
 venue: "The Astrophysical Journal"
 description: "Presents rapidly evolving and luminous transients discovered by Pan-STARRS1."
 authors: [ "mdrout", "rchornock", "ams", "nes", "etal" ]
 ---
 
-*This paper was originally published in in The Astrophysical Journal in 2014.*
+*This paper was originally published in The Astrophysical Journal in 2014.*
 
 A PDF of the paper is available [here]({{"/assets/papers/2014-panstarrs1_transients.pdf" | relative_url }}).
 

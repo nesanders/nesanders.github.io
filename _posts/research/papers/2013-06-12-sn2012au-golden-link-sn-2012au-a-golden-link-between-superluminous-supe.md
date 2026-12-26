@@ -2,14 +2,14 @@
 title: "SN 2012au: A Golden Link Between Superluminous Supernovae And Their Lower-luminosity Counterparts"
 date: 2013-06-12
 pin: false
-categories: [research, paper]
+categories: [research, co-authored article]
 tags: [astrophysics, supernovae, astronomical surveys]
 venue: "The Astrophysical Journal Letters"
 description: "SN 2012au as a link between superluminous SNe and their fainter counterparts."
 authors: [ "dmilisav", "rmargutti", "ams", "ghmarion", "jcwheeler", "nes", "etal" ]
 ---
 
-*This paper was originally published in in The Astrophysical Journal Letters in 2013.*
+*This paper was originally published in The Astrophysical Journal Letters in 2013.*
 
 A PDF of the paper is available [here]({{"/assets/papers/2013-sn2012au_golden_link.pdf" | relative_url }}).
 

@@ -1,15 +1,15 @@
 ---
-title: "iPTF15eqv: A Likely EOB Progenitor for a Type Ib Ca-rich Transient"
+title: "iPTF15eqv: Multi-wavelength Exposé of a Peculiar Calcium-rich Transient"
 date: 2017-08-31
 pin: false
-categories: [research, paper]
+categories: [research, co-authored article]
 tags: [astrophysics, supernovae, astronomical surveys]
 venue: "The Astrophysical Journal"
 description: "Multi-wavelength analysis of the Ca-rich transient iPTF15eqv."
 authors: [ "dmilisav", "rmargutti", "jtparrent", "nes", "etal" ]
 ---
 
-*This paper was originally published in in The Astrophysical Journal in 2017.*
+*This paper was originally published in The Astrophysical Journal in 2017.*
 
 A PDF of the paper is available [here]({{"/assets/papers/2017-iptf15eqv.pdf" | relative_url }}).
 
