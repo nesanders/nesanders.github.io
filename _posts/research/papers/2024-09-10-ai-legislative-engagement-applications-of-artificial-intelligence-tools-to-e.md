@@ -2,7 +2,7 @@
 title: "Applications Of Artificial Intelligence Tools To Enhance Legislative Engagement: Case Studies From Make.org And MAPLE"
 date: 2024-09-10
 pin: false
-categories: [research, paper]
+categories: [research, co-authored article]
 tags: [ai, democracy, government]
 venue: "AI4Democracy"
 description: "Case studies on using AI for legislative engagement from Make.org and MAPLE."

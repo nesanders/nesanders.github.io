@@ -2,14 +2,14 @@
 title: "A Panchromatic View Of The Restless SN 2009ip Reveals Explosive Ejection Of A Massive Star Envelope"
 date: 2013-12-10
 pin: false
-categories: [research, paper]
+categories: [research, co-authored article]
 tags: [astrophysics, supernovae, astronomical surveys]
 venue: "The Astrophysical Journal"
 description: "Panchromatic observations of SN 2009ip, revealing massive star envelope ejection."
 authors: [ "rmargutti", "ams", "dmilisav", "nes", "etal" ]
 ---
 
-*This paper was originally published in in The Astrophysical Journal in 2014.*
+*This paper was originally published in The Astrophysical Journal in 2014.*
 
 A PDF of the paper is available [here]({{"/assets/papers/2014-sn2009ip_panchromatic.pdf" | relative_url }}).
 

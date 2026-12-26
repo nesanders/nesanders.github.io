@@ -2,14 +2,14 @@
 title: "Supernova Photometric Classification Pipelines Trained on Spectroscopically Classified Supernovae from the Pan-STARRS1 Medium-Deep Survey"
 date: 2019-10-10
 pin: false
-categories: [research, paper]
+categories: [research, co-authored article]
 tags: [astrophysics, statistics, supernovae, machine learning]
 venue: "The Astrophysical Journal"
 description: "SN photometric classification pipelines trained on Pan-STARRS1 MDS SNe."
 authors: [ "vavillar", "eberger", "nes", "etal" ]
 ---
 
-*This paper was originally published in in The Astrophysical Journal in 2019.*
+*This paper was originally published in The Astrophysical Journal in 2019.*
 
 A PDF of the paper is available [here]({{"/assets/papers/2019-sn_photometric_classification.pdf" | relative_url }}).
 

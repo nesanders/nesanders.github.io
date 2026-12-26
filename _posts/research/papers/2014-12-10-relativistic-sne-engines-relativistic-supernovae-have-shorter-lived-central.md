@@ -2,14 +2,14 @@
 title: "Relativistic Supernovae Have Shorter-lived Central Engines Or More Extended Progenitors: The Case Of SN 2012ap"
 date: 2014-12-10
 pin: false
-categories: [research, paper]
+categories: [research, co-authored article]
 tags: [astrophysics, supernovae, astronomical surveys]
 venue: "The Astrophysical Journal"
 description: "Investigates central engines/progenitors of relativistic SNe, focusing on SN 2012ap."
 authors: [ "rmargutti", "dmilisav", "ams", "etal" ]
 ---
 
-*This paper was originally published in in The Astrophysical Journal in 2014.*
+*This paper was originally published in The Astrophysical Journal in 2014.*
 
 A PDF of the paper is available [here]({{"/assets/papers/2014-relativistic_sne_engines.pdf" | relative_url }}).
 

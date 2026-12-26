@@ -1,5 +1,5 @@
 ---
-title: "PS1-12sk is a Peculiar Supernova From a He-rich Progenitor System in a Cluster Environment"
+title: "PS1-12sk is a Peculiar Supernova From a He-rich Progenitor System in a Brightest Cluster Galaxy Environment"
 date: 2013-05-01
 pin: false
 categories: [research, paper]

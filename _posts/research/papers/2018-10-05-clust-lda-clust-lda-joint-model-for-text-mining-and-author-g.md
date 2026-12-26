@@ -2,14 +2,14 @@
 title: "Clust-LDA: Joint Model for Text Mining and Author Group Inference"
 date: 2018-10-05
 pin: false
-categories: [research, paper]
+categories: [research, co-authored article]
 tags: [ai, statistics, machine learning]
 venue: "arXiv"
 description: "A joint model for text mining and inferring author groups."
 authors: [ "sning", "dotdotdot" , "nes"]
 ---
 
-*This paper was originally published in in arXiv in 2018.*
+*This paper was originally published in arXiv in 2018.*
 
 A PDF of the paper is available [here]({{"/assets/papers/2018-clust_lda.pdf" | relative_url }}).
 

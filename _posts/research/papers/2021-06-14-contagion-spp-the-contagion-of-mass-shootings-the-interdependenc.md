@@ -2,14 +2,14 @@
 title: "The Contagion of Mass Shootings: The Interdependence of Large-Scale Massacres and Mass Media Coverage"
 date: 2021-06-14
 pin: false
-categories: [research, paper]
+categories: [research, co-authored article]
 tags: [statistics, mass public shootings, public safety]
 venue: "Statistics and Public Policy"
 description: "Examines the interdependence of large-scale massacres and mass media coverage."
 authors: [ "jaf", "nes", "etal" ]
 ---
 
-*This paper was originally published in in Statistics & Public Policy in 2021.*
+*This paper was originally published in Statistics & Public Policy in 2021.*
 
 A PDF of the paper is available [here]({{"/assets/papers/2021-contagion_spp.pdf" | relative_url }}).
 
