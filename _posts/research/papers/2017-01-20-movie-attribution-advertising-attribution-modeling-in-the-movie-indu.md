@@ -2,7 +2,7 @@
 title: "Advertising Attribution Modeling in the Movie Industry"
 date: 2017-01-20
 pin: false
-categories: [research, co-authored papers]
+categories: [research, co-authored paper]
 tags: [ai, statistics, economy]
 venue: "StanCon Proceedings"
 description: "Models advertising attribution for the movie industry, presented at StanCon 2017."
