@@ -1,5 +1,5 @@
 ---
-title: "The Role of Prior Information in Inference on the Annualized Rates of Mass Shootings in the US"
+title: "The Role of Prior Information in Inference on the Annualized Rates of Mass Shootings in the United States"
 date: 2018-12-27
 pin: false
 categories: [research, paper]
@@ -14,7 +14,7 @@ authors: ["nes", "etal"]
 A PDF of the paper is available [here]({{"/assets/papers/2018-prior_info_mass_shootings.pdf" | relative_url }}).
 
 **Full Citation (AAS Style):**
-Sanders, N. E., & Lei, V. 2018, Statistics and Public Policy, 5(1), 1, doi:10.1080/2330443X.2018.1448733.2018.1508421
+Sanders, N. E., & Lei, V. 2018, Statistics and Public Policy, 5(1), 1, doi:10.1080/2330443X.2018.1448733
 
 **Links:**
-- [Publisher's Version](https://www.tandfonline.com/doi/full/10.1080/2330443X.2018.1448733.2018.1448733) (DOI: [10.1080/2330443X.2018.1448733.2018.1508421](https://www.tandfonline.com/doi/full/10.1080/2330443X.2018.1448733.2018.1448733))
+- [Publisher's Version](https://www.tandfonline.com/doi/full/10.1080/2330443X.2018.1448733) (DOI: [10.1080/2330443X.2018.1448733](https://doi.org/10.1080/2330443X.2018.1448733))

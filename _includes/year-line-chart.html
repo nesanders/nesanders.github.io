@@ -90,7 +90,7 @@
         {% assign y = baseline_y | minus: y_offset | round: 1 %}
         {% assign x = x | round: 1 %}
         {% assign yr = include.min_year | plus: idx %}
-        {% assign dot_label = s.name | replace: '-', ' ' | capitalize | append: ' · ' | append: yr | append: ': ' | append: c %}
+        {% assign dot_label = s.name | capitalize | append: ' · ' | append: yr | append: ': ' | append: c %}
         {% if include.filter and c > 0 %}
           {% capture dot_href %}{{ '/search/' | relative_url }}?from={{ yr }}&to={{ yr }}&{{ include.filter }}={{ s.name | url_encode }}{% endcapture %}
           <a href="{{ dot_href }}" class="ylc-point ylc-link" aria-label="{{ dot_label }} — show these">
@@ -112,7 +112,7 @@
       {% assign color_idx = forloop.index0 %}
       <span class="ylc-legend-item d-inline-flex align-items-center">
         <span class="ylc-swatch ylc-swatch-{{ color_idx }}"></span>
-        {{ s.name | replace: '-', ' ' | capitalize }}
+        {{ s.name | capitalize }}
       </span>
     {% endfor %}
   </div>
