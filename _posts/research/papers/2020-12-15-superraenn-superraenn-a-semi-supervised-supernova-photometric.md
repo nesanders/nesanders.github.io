@@ -2,7 +2,7 @@
 title: "SuperRAENN: A Semi-supervised Supernova Photometric Classification Pipeline Trained on Pan-STARRS1 Medium Deep Survey Supernovae"
 date: 2020-12-15
 pin: false
-categories: [research, co-authored article]
+categories: [research, co-authored papers]
 tags: [astrophysics, supernovae, machine learning]
 venue: "The Astrophysical Journal"
 description: "A semi-supervised SN photometric classification pipeline using Pan-STARRS1 data."

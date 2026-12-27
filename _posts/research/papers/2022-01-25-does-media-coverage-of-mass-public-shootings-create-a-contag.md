@@ -2,7 +2,7 @@
 title: "Does Media Coverage of Mass Public Shootings Create a Contagion Effect?"
 date: 2022-01-25
 pin: false
-categories: [research, co-authored article]
+categories: [research, co-authored papers]
 tags: [statistics, mass public shootings, public safety]
 venue: "Significance"
 description: "A review for Significance magazine of whether media coverage of mass public shootings leads to a short-term increase in the probability of additional shootings."

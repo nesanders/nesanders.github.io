@@ -2,7 +2,7 @@
 title: "iPTF15eqv: Multi-wavelength Exposé of a Peculiar Calcium-rich Transient"
 date: 2017-08-31
 pin: false
-categories: [research, co-authored article]
+categories: [research, co-authored papers]
 tags: [astrophysics, supernovae, astronomical surveys]
 venue: "The Astrophysical Journal"
 description: "Multi-wavelength analysis of the Ca-rich transient iPTF15eqv."
